@@ -106,9 +106,17 @@
     margin-right: 10px;
     min-width: 38px;
     text-align: center;
+    flex-shrink: 0;
   }
-  .day-title { font-weight: 600; font-size: .98rem; flex: 1; }
-  .day-date { color: var(--muted); font-size: .85rem; margin-right: 8px; }
+  .day-info { flex: 1; min-width: 0; }
+  .day-title { font-weight: 600; font-size: .98rem; }
+  .day-date {
+    color: var(--muted);
+    font-size: .82rem;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .day-date strong { color: var(--navy); font-weight: 600; }
   .toggle { color: var(--muted); font-size: 1.1rem; transition: transform .2s; }
   .day-header.open .toggle { transform: rotate(90deg); }
 
@@ -233,8 +241,8 @@
 
   @media (max-width: 500px) {
     header h1 { font-size: 1.4rem; }
-    .day-date { display: none; }
     .day-title { font-size: .92rem; }
+    .day-date { font-size: .78rem; }
   }
 </style>
 </head>
@@ -265,8 +273,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">1</span><span class="day-title">Fortaleza → Paris</span></div>
-      <div><span class="day-date">21 Abr · Ter</span><span class="toggle">›</span></div>
+      <span class="day-num">1</span>
+      <div class="day-info">
+        <div class="day-title">Fortaleza → Paris</div>
+        <div class="day-date"><strong>21/04/2026</strong> · Terça-feira · Dia 1 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="flight-box"><strong>✈️ AF 0415</strong> · FOR → CDG<br>Partida 19h55 · Chegada 09h20 (+1)</div>
@@ -276,8 +288,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">2</span><span class="day-title">Paris → Delhi</span></div>
-      <div><span class="day-date">22 Abr · Qua</span><span class="toggle">›</span></div>
+      <span class="day-num">2</span>
+      <div class="day-info">
+        <div class="day-title">Paris → Delhi</div>
+        <div class="day-date"><strong>22/04/2026</strong> · Quarta-feira · Dia 2 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="flight-box"><strong>✈️ AF 0284</strong> · CDG → DEL<br>Partida 10h50 · Chegada 22h50</div>
@@ -289,8 +305,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">3</span><span class="day-title">Delhi · Tour gastronômico</span></div>
-      <div><span class="day-date">23 Abr · Qui</span><span class="toggle">›</span></div>
+      <span class="day-num">3</span>
+      <div class="day-info">
+        <div class="day-title">Delhi · Tour gastronômico</div>
+        <div class="day-date"><strong>23/04/2026</strong> · Quinta-feira · Dia 3 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">10h15</span><span>Saída para tour gastronômico pela Velha Delhi com Dr. Chef Rajeev Goyal — aprenda a provar e apreciar a comida indiana.</span></div>
@@ -307,8 +327,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">4</span><span class="day-title">Delhi · Saffron Palate</span></div>
-      <div><span class="day-date">24 Abr · Sex</span><span class="toggle">›</span></div>
+      <span class="day-num">4</span>
+      <div class="day-info">
+        <div class="day-title">Delhi · Saffron Palate</div>
+        <div class="day-date"><strong>24/04/2026</strong> · Sexta-feira · Dia 4 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <p>Manhã livre para atividades independentes.</p>
@@ -320,8 +344,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">5</span><span class="day-title">Delhi · Carro e guia à disposição</span></div>
-      <div><span class="day-date">25 Abr · Sáb</span><span class="toggle">›</span></div>
+      <span class="day-num">5</span>
+      <div class="day-info">
+        <div class="day-title">Delhi · Carro e guia à disposição</div>
+        <div class="day-date"><strong>25/04/2026</strong> · Sábado · Dia 5 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">10h00</span><span>Dia livre com carro e guia à disposição por 8 horas / até 80 km, em veículo com ar-condicionado.</span></div>
@@ -331,8 +359,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">6</span><span class="day-title">Delhi · Dia livre</span></div>
-      <div><span class="day-date">26 Abr · Dom</span><span class="toggle">›</span></div>
+      <span class="day-num">6</span>
+      <div class="day-info">
+        <div class="day-title">Delhi · Dia livre</div>
+        <div class="day-date"><strong>26/04/2026</strong> · Domingo · Dia 6 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <p>Dia livre para atividades independentes. <strong>Não inclui</strong> carro e guia à disposição.</p>
@@ -342,8 +374,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">7</span><span class="day-title">Nova Delhi · City tour</span></div>
-      <div><span class="day-date">27 Abr · Seg</span><span class="toggle">›</span></div>
+      <span class="day-num">7</span>
+      <div class="day-info">
+        <div class="day-title">Nova Delhi · City tour</div>
+        <div class="day-date"><strong>27/04/2026</strong> · Segunda-feira · Dia 7 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">09h00</span><span>Visita a Nova Delhi: <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Rashtrapati+Bhavan+New+Delhi">Rashtrapati Bhawan</a> (residência do Presidente), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parliament+House+New+Delhi">Parlamento</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=India+Gate+New+Delhi">Portão da Índia</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gandhi+Smriti+New+Delhi">Gandhi Smriti</a> (Birla House) e <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Qutub+Minar+Delhi">Qutub Minar</a> (torre de 72 m).</span></div>
@@ -356,8 +392,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">8</span><span class="day-title">Delhi → Agra</span></div>
-      <div><span class="day-date">28 Abr · Ter</span><span class="toggle">›</span></div>
+      <span class="day-num">8</span>
+      <div class="day-info">
+        <div class="day-title">Delhi → Agra</div>
+        <div class="day-date"><strong>28/04/2026</strong> · Terça-feira · Dia 8 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <p>Café da manhã e check-out.</p>
@@ -372,8 +412,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">9</span><span class="day-title">Agra → Jaipur · Taj Mahal</span></div>
-      <div><span class="day-date">29 Abr · Qua</span><span class="toggle">›</span></div>
+      <span class="day-num">9</span>
+      <div class="day-info">
+        <div class="day-title">Agra → Jaipur · Taj Mahal</div>
+        <div class="day-date"><strong>29/04/2026</strong> · Quarta-feira · Dia 9 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">05h00</span><span><strong><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Taj+Mahal+Agra">Taj Mahal</a> ao amanhecer</strong> — construído por Shah Jahan em memória de Mumtaz Mahal, 22 anos de trabalho de 20.000 operários.</span></div>
@@ -387,8 +431,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">10</span><span class="day-title">Jaipur · Forte Amber e bazares</span></div>
-      <div><span class="day-date">30 Abr · Qui</span><span class="toggle">›</span></div>
+      <span class="day-num">10</span>
+      <div class="day-info">
+        <div class="day-title">Jaipur · Forte Amber e bazares</div>
+        <div class="day-date"><strong>30/04/2026</strong> · Quinta-feira · Dia 10 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">09h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Amber+Fort+Jaipur">Forte Amber</a> (subida de jipe), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jal+Mahal+Jaipur">Jal Mahal</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=City+Palace+Jaipur">Palácio da Cidade</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hawa+Mahal+Jaipur">Hawa Mahal</a> (Palácio dos Ventos), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jantar+Mantar+Jaipur">Jantar Mantar</a> (observatório) e passeio de Riquixá Rosa pelos bazares.</span></div>
@@ -401,8 +449,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">11</span><span class="day-title">Jaipur → Udaipur</span></div>
-      <div><span class="day-date">01 Mai · Sex</span><span class="toggle">›</span></div>
+      <span class="day-num">11</span>
+      <div class="day-info">
+        <div class="day-title">Jaipur → Udaipur</div>
+        <div class="day-date"><strong>01/05/2026</strong> · Sexta-feira · Dia 11 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="flight-box"><strong>✈️ 6E 7719</strong> · JAI → UDR<br>Partida 10h25 · Chegada 11h25</div>
@@ -416,8 +468,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">12</span><span class="day-title">Udaipur · Palácio da Cidade</span></div>
-      <div><span class="day-date">02 Mai · Sáb</span><span class="toggle">›</span></div>
+      <span class="day-num">12</span>
+      <div class="day-info">
+        <div class="day-title">Udaipur · Palácio da Cidade</div>
+        <div class="day-date"><strong>02/05/2026</strong> · Sábado · Dia 12 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">09h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=City+Palace+Udaipur">Palácio da Cidade</a> (11 palácios, 300 anos, fusão rajastani-mogol), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jagdish+Temple+Udaipur">Templo Jagdish</a>, caminhada pelo <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fateh+Sagar+Lake+Udaipur">Lago Fateh Sagar</a> e jardim <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Saheliyon+Ki+Bari+Udaipur">Sahelion-ki-Bari</a>.</span></div>
@@ -429,8 +485,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">13</span><span class="day-title">Udaipur → Delhi · Akshardham</span></div>
-      <div><span class="day-date">03 Mai · Dom</span><span class="toggle">›</span></div>
+      <span class="day-num">13</span>
+      <div class="day-info">
+        <div class="day-title">Udaipur → Delhi · Akshardham</div>
+        <div class="day-date"><strong>03/05/2026</strong> · Domingo · Dia 13 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="flight-box"><strong>✈️ 6E 6377</strong> · UDR → DEL<br>Partida 12h30 · Chegada 13h50</div>
@@ -444,8 +504,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">14</span><span class="day-title">Velha Délhi · Último dia</span></div>
-      <div><span class="day-date">04 Mai · Seg</span><span class="toggle">›</span></div>
+      <span class="day-num">14</span>
+      <div class="day-info">
+        <div class="day-title">Velha Délhi · Último dia</div>
+        <div class="day-date"><strong>04/05/2026</strong> · Segunda-feira · Dia 14 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="schedule-item"><span class="schedule-time">09h00</span><span>Velha Délhi: <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Red+Fort+Delhi">Forte Vermelho</a>, riquixá por <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Chandni+Chowk+Delhi">Chandni Chowk</a> (bazar do séc. XVII), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jama+Masjid+Delhi">Mesquita Jama</a> (a maior da Índia), Templo Sikh <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gurudwara+Bangla+Sahib+Delhi">Gurudwara Bangla Sahib</a>.</span></div>
@@ -458,8 +522,12 @@
 
   <div class="day-card">
     <div class="day-header" onclick="toggleDay(this)">
-      <div><span class="day-num">15</span><span class="day-title">Delhi → Paris → Fortaleza</span></div>
-      <div><span class="day-date">05 Mai · Ter</span><span class="toggle">›</span></div>
+      <span class="day-num">15</span>
+      <div class="day-info">
+        <div class="day-title">Delhi → Paris → Fortaleza</div>
+        <div class="day-date"><strong>05/05/2026</strong> · Terça-feira · Dia 15 de 15</div>
+      </div>
+      <span class="toggle">›</span>
     </div>
     <div class="day-body">
       <div class="flight-box"><strong>✈️ AF 0283</strong> · DEL → CDG<br>Partida 00h50 · Chegada 06h25</div>
@@ -574,8 +642,20 @@
 
 <script>
   function toggleDay(el) {
+    const willOpen = !el.classList.contains('open');
+    if (willOpen) {
+      document.querySelectorAll('.day-header.open').forEach(h => {
+        if (h !== el) {
+          h.classList.remove('open');
+          h.nextElementSibling.classList.remove('open');
+        }
+      });
+    }
     el.classList.toggle('open');
     el.nextElementSibling.classList.toggle('open');
+    if (willOpen) {
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
   }
   function toggleAll(open) {
     document.querySelectorAll('.day-header').forEach(h => {
