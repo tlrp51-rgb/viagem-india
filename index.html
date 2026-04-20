@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Roteiro Índia · Ted Pontes & Carol Esmeraldo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Índia 2026">
+<meta name="theme-color" content="#ff9933">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff9933'/><stop offset='0.6' stop-color='%23c23b22'/><stop offset='1' stop-color='%23000080'/></linearGradient></defs><rect width='180' height='180' rx='38' fill='url(%23g)'/><text x='50%25' y='58%25' font-size='86' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>🇮🇳</text><text x='50%25' y='83%25' font-size='22' text-anchor='middle' fill='white' font-family='Arial' font-weight='700' letter-spacing='2'>ÍNDIA</text></svg>">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff9933'/><text x='50%25' y='68%25' font-size='38' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>🇮🇳</text></svg>">
+<style>
+  :root {
+    --saffron: #ff9933;
+    --green: #138808;
+    --navy: #000080;
+    --bg: #fdf8f2;
+    --card: #ffffff;
+    --text: #1e1a16;
+    --muted: #6b6258;
+    --border: #eadfce;
+    --accent: #c23b22;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 80px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--accent) 60%, var(--navy) 100%);
+    color: #fff;
+    padding: 28px 20px 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: .5px; }
+  header p { opacity: .95; margin-top: 4px; font-size: .95rem; }
+  header .dates { margin-top: 8px; font-weight: 600; font-size: 1rem; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+  }
+  nav a:hover { background: var(--saffron); color: #fff; border-color: var(--saffron); }
+
+  main { max-width: 820px; margin: 0 auto; padding: 20px 16px; }
+  section { margin-bottom: 28px; }
+  h2 {
+    font-size: 1.3rem;
+    color: var(--accent);
+    border-left: 4px solid var(--saffron);
+    padding-left: 12px;
+    margin-bottom: 14px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .day-header {
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    transition: background .15s;
+  }
+  .day-header:hover { background: #fff8ee; }
+  .day-header.open { background: #fff3e0; border-bottom: 1px solid var(--border); }
+  .day-num {
+    display: inline-block;
+    background: var(--saffron);
+    color: #fff;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: .82rem;
+    margin-right: 10px;
+    min-width: 38px;
+    text-align: center;
+  }
+  .day-title { font-weight: 600; font-size: .98rem; flex: 1; }
+  .day-date { color: var(--muted); font-size: .85rem; margin-right: 8px; }
+  .toggle { color: var(--muted); font-size: 1.1rem; transition: transform .2s; }
+  .day-header.open .toggle { transform: rotate(90deg); }
+
+  .day-body {
+    display: none;
+    padding: 14px 18px 18px;
+    font-size: .94rem;
+  }
+  .day-body.open { display: block; }
+  .day-body p { margin-bottom: 10px; }
+  .day-body ul { margin: 8px 0 10px 20px; }
+  .day-body li { margin-bottom: 4px; }
+  .schedule-item {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-time {
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 58px;
+    font-variant-numeric: tabular-nums;
+    font-size: .88rem;
+  }
+  .flight-box {
+    background: #eef5ff;
+    border: 1px solid #c8daf5;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: .88rem;
+  }
+  .flight-box strong { color: var(--navy); }
+  .hotel-tag {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: .82rem;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .hotel-card, .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .hotel-card h3 { color: var(--accent); font-size: 1.05rem; margin-bottom: 4px; }
+  .hotel-card .period { color: var(--muted); font-size: .85rem; margin-bottom: 6px; }
+  .hotel-card a { color: var(--navy); text-decoration: none; word-break: break-word; }
+  .hotel-card a:hover { text-decoration: underline; }
+  .hotel-card .tel { font-size: .88rem; }
+
+  .map-link {
+    display: inline-block;
+    background: #1a73e8;
+    color: #fff !important;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: .82rem;
+    text-decoration: none !important;
+    margin-top: 8px;
+    margin-right: 6px;
+    font-weight: 500;
+  }
+  .map-link:hover { background: #0d5bbe; }
+  .poi {
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--navy);
+    font-weight: 500;
+  }
+  .poi:hover { background: #eef5ff; }
+  .poi::after { content: " 📍"; font-size: .75em; }
+
+  .emergency {
+    background: #fff0ed;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .emergency h3 { color: var(--accent); margin-bottom: 8px; }
+  .emergency a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-right: 6px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .controls {
+    display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .controls button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .85rem;
+    color: var(--text);
+  }
+  .controls button:hover { background: var(--saffron); color: #fff; border-color: var(--saffron); }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.4rem; }
+    .day-date { display: none; }
+    .day-title { font-size: .92rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇮🇳 Roteiro Índia · 15 dias</h1>
+  <p>Ted Pontes &amp; Carol Esmeraldo</p>
+  <p class="dates">21/04/2026 — 05/05/2026</p>
+</header>
+
+<nav>
+  <a href="#dias">Dias</a>
+  <a href="#mapa">Mapa</a>
+  <a href="#hoteis">Hotéis</a>
+  <a href="#voos">Voos</a>
+  <a href="#emergencia">Emergência</a>
+</nav>
+
+<main>
+
+<section id="dias">
+  <h2>Roteiro dia a dia</h2>
+  <div class="controls">
+    <button onclick="toggleAll(true)">Expandir todos</button>
+    <button onclick="toggleAll(false)">Recolher todos</button>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">1</span><span class="day-title">Fortaleza → Paris</span></div>
+      <div><span class="day-date">21 Abr · Ter</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="flight-box"><strong>✈️ AF 0415</strong> · FOR → CDG<br>Partida 19h55 · Chegada 09h20 (+1)</div>
+      <p>Apresentação no Aeroporto Internacional de Fortaleza para check-in no balcão da Air France e embarque com destino a Paris.</p>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">2</span><span class="day-title">Paris → Delhi</span></div>
+      <div><span class="day-date">22 Abr · Qua</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="flight-box"><strong>✈️ AF 0284</strong> · CDG → DEL<br>Partida 10h50 · Chegada 22h50</div>
+      <p>Chegada em Paris e novo embarque com destino a Delhi. Recepção e traslado ao hotel (chegada prevista 00h45 · 23 Abr).</p>
+      <p><em>Delhi — uma das cidades mais antigas do mundo, combina a atmosfera da Velha Délhi com a modernidade de Nova Délhi.</em></p>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">3</span><span class="day-title">Delhi · Tour gastronômico</span></div>
+      <div><span class="day-date">23 Abr · Qui</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">10h15</span><span>Saída para tour gastronômico pela Velha Delhi com Dr. Chef Rajeev Goyal — aprenda a provar e apreciar a comida indiana.</span></div>
+      <div class="schedule-item"><span class="schedule-time">16h00</span><span>Retorno previsto ao hotel.</span></div>
+      <ul>
+        <li>Exploração culinária de especiarias, sabores e tradições</li>
+        <li>Aventura no mercado de especiarias</li>
+        <li>Mitos, tradições e história da Velha Délhi</li>
+        <li>Passeio de riquixá pelas ruas vibrantes</li>
+      </ul>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">4</span><span class="day-title">Delhi · Saffron Palate</span></div>
+      <div><span class="day-date">24 Abr · Sex</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <p>Manhã livre para atividades independentes.</p>
+      <div class="schedule-item"><span class="schedule-time">15h30</span><span>Experiência culinária no Saffron Palate — cozinha e cultura indianas em ambiente familiar e autêntico.</span></div>
+      <div class="schedule-item"><span class="schedule-time">20h00</span><span>Retorno previsto ao hotel.</span></div>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">5</span><span class="day-title">Delhi · Carro e guia à disposição</span></div>
+      <div><span class="day-date">25 Abr · Sáb</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">10h00</span><span>Dia livre com carro e guia à disposição por 8 horas / até 80 km, em veículo com ar-condicionado.</span></div>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">6</span><span class="day-title">Delhi · Dia livre</span></div>
+      <div><span class="day-date">26 Abr · Dom</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <p>Dia livre para atividades independentes. <strong>Não inclui</strong> carro e guia à disposição.</p>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">7</span><span class="day-title">Nova Delhi · City tour</span></div>
+      <div><span class="day-date">27 Abr · Seg</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">09h00</span><span>Visita a Nova Delhi: <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Rashtrapati+Bhavan+New+Delhi">Rashtrapati Bhawan</a> (residência do Presidente), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parliament+House+New+Delhi">Parlamento</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=India+Gate+New+Delhi">Portão da Índia</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gandhi+Smriti+New+Delhi">Gandhi Smriti</a> (Birla House) e <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Qutub+Minar+Delhi">Qutub Minar</a> (torre de 72 m).</span></div>
+      <div class="schedule-item"><span class="schedule-time">14h00</span><span>Parada para almoço (pago pelo cliente no local).</span></div>
+      <div class="schedule-item"><span class="schedule-time">15h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Humayun+Tomb+New+Delhi">Túmulo de Humayun</a> — mausoléu mogol em jardim persa, combinação de arenito vermelho e mármore branco.</span></div>
+      <div class="schedule-item"><span class="schedule-time">18h00</span><span>Retorno previsto ao hotel.</span></div>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">8</span><span class="day-title">Delhi → Agra</span></div>
+      <div><span class="day-date">28 Abr · Ter</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <p>Café da manhã e check-out.</p>
+      <div class="schedule-item"><span class="schedule-time">09h30</span><span>Visita à <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gandhi+Smriti+New+Delhi">Gandhi Smriti</a> (Birla House) e <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Lotus+Temple+New+Delhi">Templo de Lótus</a> (Templo Bahá'í).</span></div>
+      <div class="schedule-item"><span class="schedule-time">12h00</span><span>Saída por estrada para Agra (≈200 km · 4 h).</span></div>
+      <div class="schedule-item"><span class="schedule-time">16h00</span><span>Chegada prevista ao hotel.</span></div>
+      <div class="schedule-item"><span class="schedule-time">16h30</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Agra+Fort">Forte de Agra</a> — fortaleza às margens do rio Yamuna, construída por Akbar em 1565.</span></div>
+      <div class="schedule-item"><span class="schedule-time">18h00</span><span>Retorno previsto ao hotel.</span></div>
+      <span class="hotel-tag">🏨 Taj Agra</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">9</span><span class="day-title">Agra → Jaipur · Taj Mahal</span></div>
+      <div><span class="day-date">29 Abr · Qua</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">05h00</span><span><strong><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Taj+Mahal+Agra">Taj Mahal</a> ao amanhecer</strong> — construído por Shah Jahan em memória de Mumtaz Mahal, 22 anos de trabalho de 20.000 operários.</span></div>
+      <div class="schedule-item"><span class="schedule-time">07h30</span><span>Retorno ao hotel, café da manhã e check-out.</span></div>
+      <div class="schedule-item"><span class="schedule-time">08h30</span><span>Estrada para Jaipur (≈240 km · 5 h). Paradas em <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fatehpur+Sikri">Fatehpur Sikri</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Chand+Baori+Abhaneri">poço Chand Baori</a> (Abhaneri) e <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Patrika+Gate+Jaipur">Portão Patrika</a>.</span></div>
+      <div class="schedule-item"><span class="schedule-time">16h00</span><span>Chegada prevista ao hotel — Jaipur, a "Cidade Rosa".</span></div>
+      <p style="background:#fff3cd;padding:8px;border-radius:6px;font-size:.85rem;margin-top:10px;">⚠️ <strong>Atenção Taj Mahal:</strong> limite de 3 h dentro do complexo após passar a barreira de ingressos. Multa de INR 600 (~USD 10) por pessoa em caso de excesso.</p>
+      <span class="hotel-tag">🏨 Taj Rambagh Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">10</span><span class="day-title">Jaipur · Forte Amber e bazares</span></div>
+      <div><span class="day-date">30 Abr · Qui</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">09h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Amber+Fort+Jaipur">Forte Amber</a> (subida de jipe), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jal+Mahal+Jaipur">Jal Mahal</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=City+Palace+Jaipur">Palácio da Cidade</a>, <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hawa+Mahal+Jaipur">Hawa Mahal</a> (Palácio dos Ventos), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jantar+Mantar+Jaipur">Jantar Mantar</a> (observatório) e passeio de Riquixá Rosa pelos bazares.</span></div>
+      <div class="schedule-item"><span class="schedule-time">13h00</span><span>Parada para almoço (pago pelo cliente no local).</span></div>
+      <div class="schedule-item"><span class="schedule-time">14h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Birla+Mandir+Jaipur">Templo Birla</a> (Lakshmi Narayan) — mármore branco puro.</span></div>
+      <div class="schedule-item"><span class="schedule-time">17h00</span><span>Retorno previsto ao hotel.</span></div>
+      <span class="hotel-tag">🏨 Taj Rambagh Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">11</span><span class="day-title">Jaipur → Udaipur</span></div>
+      <div><span class="day-date">01 Mai · Sex</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="flight-box"><strong>✈️ 6E 7719</strong> · JAI → UDR<br>Partida 10h25 · Chegada 11h25</div>
+      <div class="schedule-item"><span class="schedule-time">08h00</span><span>Transfer ao aeroporto de Jaipur.</span></div>
+      <div class="schedule-item"><span class="schedule-time">13h-14h</span><span>Chegada ao hotel em Udaipur — "Veneza do Oriente", cidade dos lagos.</span></div>
+      <div class="schedule-item"><span class="schedule-time">15h30</span><span>Cruzeiro de barco no <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur">Lago Pichola</a> com vista do <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jag+Mandir+Udaipur">Palácio Jag Mandir</a> + danças folclóricas <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Bagore+Ki+Haveli+Udaipur">Lok Dharohar</a>.</span></div>
+      <div class="schedule-item"><span class="schedule-time">18h00</span><span>Retorno previsto ao hotel.</span></div>
+      <span class="hotel-tag">🏨 Taj Lake Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">12</span><span class="day-title">Udaipur · Palácio da Cidade</span></div>
+      <div><span class="day-date">02 Mai · Sáb</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">09h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=City+Palace+Udaipur">Palácio da Cidade</a> (11 palácios, 300 anos, fusão rajastani-mogol), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jagdish+Temple+Udaipur">Templo Jagdish</a>, caminhada pelo <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fateh+Sagar+Lake+Udaipur">Lago Fateh Sagar</a> e jardim <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Saheliyon+Ki+Bari+Udaipur">Sahelion-ki-Bari</a>.</span></div>
+      <div class="schedule-item"><span class="schedule-time">13h00</span><span>Parada para almoço (pago pelo cliente no local).</span></div>
+      <div class="schedule-item"><span class="schedule-time">14h00</span><span>Retorno previsto ao hotel. Tarde livre.</span></div>
+      <span class="hotel-tag">🏨 Taj Lake Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">13</span><span class="day-title">Udaipur → Delhi · Akshardham</span></div>
+      <div><span class="day-date">03 Mai · Dom</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="flight-box"><strong>✈️ 6E 6377</strong> · UDR → DEL<br>Partida 12h30 · Chegada 13h50</div>
+      <div class="schedule-item"><span class="schedule-time">10h00</span><span>Transfer ao aeroporto de Udaipur.</span></div>
+      <div class="schedule-item"><span class="schedule-time">15h00</span><span>Chegada prevista ao hotel em Delhi.</span></div>
+      <div class="schedule-item"><span class="schedule-time">16h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Akshardham+Temple+Delhi">Templo de Akshardham</a> — 10.000 anos de cultura hindu. Espetáculo "Sahaj Anand" ao pôr do sol (24 min, lasers, chamas subaquáticas, projeções).</span></div>
+      <div class="schedule-item"><span class="schedule-time">20h00</span><span>Retorno previsto ao hotel.</span></div>
+      <span class="hotel-tag">🏨 Taj Palace</span>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">14</span><span class="day-title">Velha Délhi · Último dia</span></div>
+      <div><span class="day-date">04 Mai · Seg</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="schedule-item"><span class="schedule-time">09h00</span><span>Velha Délhi: <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Red+Fort+Delhi">Forte Vermelho</a>, riquixá por <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Chandni+Chowk+Delhi">Chandni Chowk</a> (bazar do séc. XVII), <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jama+Masjid+Delhi">Mesquita Jama</a> (a maior da Índia), Templo Sikh <a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gurudwara+Bangla+Sahib+Delhi">Gurudwara Bangla Sahib</a>.</span></div>
+      <div class="schedule-item"><span class="schedule-time">13h00</span><span>Parada para almoço (pago pelo cliente no local).</span></div>
+      <div class="schedule-item"><span class="schedule-time">14h00</span><span><a class="poi" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Khan+Market+New+Delhi">Khan Market</a> — boutiques de luxo, livrarias, cafés e lojas gourmet.</span></div>
+      <div class="schedule-item"><span class="schedule-time">18h00</span><span>Retorno previsto ao hotel.</span></div>
+      <div class="schedule-item"><span class="schedule-time">21h00</span><span><strong>Traslado noturno ao aeroporto</strong>.</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><span class="day-num">15</span><span class="day-title">Delhi → Paris → Fortaleza</span></div>
+      <div><span class="day-date">05 Mai · Ter</span><span class="toggle">›</span></div>
+    </div>
+    <div class="day-body">
+      <div class="flight-box"><strong>✈️ AF 0283</strong> · DEL → CDG<br>Partida 00h50 · Chegada 06h25</div>
+      <div class="flight-box"><strong>✈️ AF 0416</strong> · CDG → FOR<br>Partida 13h40 · Chegada 17h45</div>
+      <p>Voo de retorno com conexão em Paris. Chegada prevista em Fortaleza às 17h45.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mapa">
+  <h2>🗺️ Mapa da rota</h2>
+  <div class="info-card">
+    <p style="margin-bottom:12px;">Triângulo Dourado + Udaipur: <strong>Delhi → Agra → Jaipur → Udaipur → Delhi</strong></p>
+    <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:12px;">
+      <iframe
+        src="https://maps.google.com/maps?q=Jaipur,India&z=6&output=embed"
+        width="100%" height="320" style="border:0;display:block;"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/dir/Taj+Palace,+Sardar+Patel+Marg,+Diplomatic+Enclave,+New+Delhi/Taj+Hotel+%26+Convention+Centre,+Agra/Rambagh+Palace,+Jaipur/Taj+Lake+Palace,+Udaipur/Taj+Palace,+Sardar+Patel+Marg,+Diplomatic+Enclave,+New+Delhi">🚗 Abrir rota completa no Google Maps</a>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Indira+Gandhi+International+Airport+Delhi" style="background:#555;">✈️ Aeroporto Delhi (DEL)</a>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jaipur+International+Airport" style="background:#555;">✈️ Aeroporto Jaipur (JAI)</a>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Maharana+Pratap+Airport+Udaipur" style="background:#555;">✈️ Aeroporto Udaipur (UDR)</a>
+  </div>
+</section>
+
+<section id="hoteis">
+  <h2>🏨 Hotéis</h2>
+
+  <div class="hotel-card">
+    <h3>Taj Palace · Delhi</h3>
+    <div class="period">22 – 28 Abr &amp; 03 – 05 Mai 2026</div>
+    <div>2 Sardar Patel Marg, Diplomatic Enclave, New Delhi, 110021</div>
+    <div class="tel">
+      📞 <a href="tel:+911126110202">+91 11 2611 0202</a> ·
+      <a href="tel:+911164804425">+91 11 6480 4425</a> ·
+      <a href="tel:+911168183700">+91 11 6818 3700</a>
+    </div>
+    <div style="margin-top:6px;font-size:.85rem;color:var(--muted);">Check-in 14h · Check-out 12h</div>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Taj+Palace+Hotel+New+Delhi+Sardar+Patel+Marg">📍 Ver no mapa</a>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Taj Agra · Agra</h3>
+    <div class="period">28 – 29 Abr 2026</div>
+    <div>Taj East Gate Road, Agra, Uttar Pradesh, 282001</div>
+    <div class="tel">
+      📞 <a href="tel:+915622335555">+91 562 233 5555</a> ·
+      <a href="tel:+915623545550">+91 562 354 5550</a>
+    </div>
+    <div style="margin-top:6px;font-size:.85rem;color:var(--muted);">Check-in 14h · Check-out 12h</div>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Taj+Hotel+Convention+Centre+Agra+Taj+East+Gate+Road">📍 Ver no mapa</a>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Taj Rambagh Palace · Jaipur</h3>
+    <div class="period">29 Abr – 01 Mai 2026</div>
+    <div>Jacob Road, Civil Lines, Jaipur, Rajasthan, 302006</div>
+    <div class="tel">
+      📞 <a href="tel:+911416601111">+91 141 660 1111</a> ·
+      <a href="tel:+911416480442">+91 141 648 0442</a>
+    </div>
+    <div style="margin-top:6px;font-size:.85rem;color:var(--muted);">Check-in 14h · Check-out 11h</div>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Rambagh+Palace+Jaipur">📍 Ver no mapa</a>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Taj Lake Palace · Udaipur</h3>
+    <div class="period">01 – 03 Mai 2026</div>
+    <div>P.O Box No. 5, Lake Pichola, Udaipur, Rajasthan, 313001</div>
+    <div class="tel">📞 <a href="tel:+912942428800">+91 294 242 8800</a></div>
+    <div style="margin-top:6px;font-size:.85rem;color:var(--muted);">Check-in 14h · Check-out 12h</div>
+    <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Taj+Lake+Palace+Udaipur">📍 Ver no mapa</a>
+  </div>
+</section>
+
+<section id="voos">
+  <h2>✈️ Voos</h2>
+  <div class="info-card">
+    <div class="flight-box"><strong>AF 0415</strong> · 21 Abr · FOR → CDG<br>19h55 → 09h20 (+1)</div>
+    <div class="flight-box"><strong>AF 0284</strong> · 22 Abr · CDG → DEL<br>10h50 → 22h50</div>
+    <div class="flight-box"><strong>6E 7719</strong> · 01 Mai · JAI → UDR<br>10h25 → 11h25</div>
+    <div class="flight-box"><strong>6E 6377</strong> · 03 Mai · UDR → DEL<br>12h30 → 13h50</div>
+    <div class="flight-box"><strong>AF 0283</strong> · 05 Mai · DEL → CDG<br>00h50 → 06h25</div>
+    <div class="flight-box"><strong>AF 0416</strong> · 05 Mai · CDG → FOR<br>13h40 → 17h45</div>
+  </div>
+</section>
+
+<section id="emergencia">
+  <h2>🆘 Contatos de emergência</h2>
+  <div class="emergency">
+    <h3>Operador local · Terra Ignota Tours</h3>
+    <p>Contato de emergência (Índia):</p>
+    <a href="tel:+919818448420">📞 +91 98184 48420</a>
+  </div>
+  <div class="emergency" style="margin-top:10px;">
+    <h3>Fora do horário comercial · São Paulo</h3>
+    <p>Atrasos, cancelamentos, emergências de saúde:</p>
+    <a href="tel:+5511992593712">📞 (11) 99259-3712</a>
+  </div>
+  <p style="margin-top:12px;font-size:.85rem;color:var(--muted);text-align:center;">
+    Os horários de pick-up dos transfers e passeios serão informados localmente.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  Boa viagem, Ted &amp; Carol! 🙏<br>
+  Roteiro ID 91922
+</footer>
+
+<script>
+  function toggleDay(el) {
+    el.classList.toggle('open');
+    el.nextElementSibling.classList.toggle('open');
+  }
+  function toggleAll(open) {
+    document.querySelectorAll('.day-header').forEach(h => {
+      h.classList.toggle('open', open);
+      h.nextElementSibling.classList.toggle('open', open);
+    });
+  }
+  // Abre o dia de hoje ou o primeiro dia por padrão
+  window.addEventListener('load', () => {
+    const today = new Date();
+    const tripDays = [
+      '2026-04-21','2026-04-22','2026-04-23','2026-04-24','2026-04-25',
+      '2026-04-26','2026-04-27','2026-04-28','2026-04-29','2026-04-30',
+      '2026-05-01','2026-05-02','2026-05-03','2026-05-04','2026-05-05'
+    ];
+    const todayStr = today.toISOString().slice(0,10);
+    const idx = tripDays.indexOf(todayStr);
+    if (idx >= 0) {
+      const headers = document.querySelectorAll('.day-header');
+      if (headers[idx]) toggleDay(headers[idx]);
+    } else {
+      const first = document.querySelector('.day-header');
+      if (first) toggleDay(first);
+    }
+  });
+</script>
+
+</body>
+</html>
